@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Assistência ao Atendente</title>
+
+    <link rel="icon" href="logo.svg">
+
+    <link rel="stylesheet" href="agent.css?v=2">
+    <link rel="stylesheet" href="/brand.css?v=1">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img src="logo.svg"
+                 alt="Miluz"
+                 class="brand-logo">
+
+            <div>
+
+                <h1>Milu<span>z</span></h1>
+
+                <p>Plataforma de Inteligência Conversacional</p>
+
+            </div>
+
+        </div>
+
+        <div id="connection-status"
+             class="connection-status">
+
+            Aguardando conexão
+
+        </div>
+
+    </header>
+
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navigation">
+
+        <a href="/">
+            Experiência do Cliente
+        </a>
+
+        <a href="/agent.html"
+           class="active">
+
+            Assistência ao Atendente
+
+        </a>
+
+        <a href="/quality.html">
+            Treinamento e Qualidade
+        </a>
+
+    </nav>
+
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="page-intro">
+
+            <div>
+
+                <span class="module-label">
+                    INTELIGÊNCIA ARTIFICIAL COM SUPERVISÃO HUMANA
+                </span>
+
+                <h2>Assistência ao Atendente</h2>
+
+                <p>
+                    Assistente inteligente de atendimento,
+                    revisão humana e melhoria contínua.
+                </p>
+
+            </div>
+
+            <button id="refresh-button"
+                    class="primary-button"
+                    type="button">
+
+                Atualizar sugestões
+
+            </button>
+
+        </section>
+
+
+        <!-- INDICADORES -->
+
+        <section class="metrics-grid">
+
+            <article class="metric-card">
+
+                <p>Total de sugestões</p>
+
+                <h2 id="total-suggestions">0</h2>
+
+                <small>Registros do pedido selecionado</small>
+
+            </article>
+
+
+            <article class="metric-card pending">
+
+                <p>Pendentes</p>
+
+                <h2 id="pending-suggestions">0</h2>
+
+                <small>Aguardando revisão humana</small>
+
+            </article>
+
+
+            <article class="metric-card approved">
+
+                <p>Aprovadas</p>
+
+                <h2 id="approved-suggestions">0</h2>
+
+                <small>Aceitas sem alterações</small>
+
+            </article>
+
+
+            <article class="metric-card edited">
+
+                <p>Editadas</p>
+
+                <h2 id="edited-suggestions">0</h2>
+
+                <small>Corrigidas pelo atendente</small>
+
+            </article>
+
+
+            <article class="metric-card discarded">
+
+                <p>Descartadas</p>
+
+                <h2 id="discarded-suggestions">0</h2>
+
+                <small>Rejeitadas durante a revisão</small>
+
+            </article>
+
+        </section>
+
+
+        <!-- INDICADORES DE AVALIAÇÃO DA IA -->
+
+        <section class="feedback-panel">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Indicadores de Avaliação da IA</h2>
+
+                    <p>
+                        Acompanhamento da aceitação e
+                        revisão das sugestões inteligentes.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="feedback-grid">
+
+                <article class="feedback-card">
+
+                    <p>Taxa de aceitação</p>
+
+                    <h3 id="acceptance-rate">—</h3>
+
+                    <small>Sugestões aprovadas ou editadas</small>
+
+                </article>
+
+                <article class="feedback-card">
+
+                    <p>Taxa de aprovação direta</p>
+
+                    <h3 id="approval-rate">—</h3>
+
+                    <small>Aceitas sem alterações</small>
+
+                </article>
+
+                <article class="feedback-card">
+
+                    <p>Taxa de edição</p>
+
+                    <h3 id="editing-rate">—</h3>
+
+                    <small>Sugestões corrigidas</small>
+
+                </article>
+
+                <article class="feedback-card">
+
+                    <p>Taxa de descarte</p>
+
+                    <h3 id="discard-rate">—</h3>
+
+                    <small>Sugestões rejeitadas</small>
+
+                </article>
+
+            </div>
+
+            <p id="feedback-summary"
+               class="feedback-summary">
+
+                Aguardando dados das avaliações
+
+            </p>
+
+        </section>
+
+
+        <!-- CONTEXTO DO PEDIDO -->
+
+        <section class="context-panel">
+
+            <div>
+
+                <span class="section-label">
+                    CONTEXTO DO CLIENTE
+                </span>
+
+                <h3 id="current-order">
+                    Aguardando pedido
+                </h3>
+
+                <p>
+                    Ambiente demonstrativo
+                </p>
+
+            </div>
+
+            <div class="scenario-control">
+
+                <label for="scenario-select">
+                    Cenário de atendimento
+                </label>
+
+                <select id="scenario-select">
+
+                    <option value="1">
+                        Pedido 01 - Em transporte
+                    </option>
+
+                    <option value="2">
+                        Pedido 02 - Reembolso solicitado
+                    </option>
+
+                    <option value="3">
+                        Pedido 03 - Entrega atrasada
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- CENTRAL DE SUGESTÕES -->
+
+        <section class="suggestions-panel">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Sugestões de Respostas da IA</h2>
+
+                    <p>
+                        Analise, corrija e aprove as
+                        sugestões de atendimento.
+                    </p>
+
+                </div>
+
+                <select id="status-filter"
+                        aria-label="Filtrar sugestões">
+
+                    <option value="TODAS">
+                        Todas as sugestões
+                    </option>
+
+                    <option value="PENDENTE">
+                        Pendentes
+                    </option>
+
+                    <option value="APROVADA">
+                        Aprovadas
+                    </option>
+
+                    <option value="EDITADA">
+                        Editadas
+                    </option>
+
+                    <option value="DESCARTADA">
+                        Descartadas
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="security-notice">
+
+                <strong>Supervisão humana</strong>
+
+                <p>
+                    Nenhuma sugestão é enviada automaticamente
+                    ao consumidor. As decisões de revisão
+                    são registradas para análise de qualidade
+                    e melhoria contínua.
+                </p>
+
+            </div>
+
+
+            <div id="suggestions-list">
+
+                <div class="empty-state">
+
+                    Aguardando carregamento das sugestões...
+
+                </div>
+
+            </div>
+
+
+            <p id="last-update"
+               class="last-update">
+
+                Aguardando sincronização
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>
+            Miluz — Plataforma de Inteligência Conversacional
+        </p>
+
+        <p>
+            Ambiente demonstrativo | Dados fictícios | 2026
+        </p>
+
+    </footer>
+
+
+    <script src="agent.js?v=3"></script>
+    <script src="/session.js?v=1" defer></script>
+
+</body>
+</html>

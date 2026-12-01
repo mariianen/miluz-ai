@@ -1,0 +1,45 @@
+# Variaveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Ambientes virtuais
+.venv/
+venv/
+.venv-test/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Bancos de dados locais
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+
+# Evidencias e arquivos locais
+uploads/
+teste.png.png.png
+evidencia_demo.png
+
+# Configuracoes de desenvolvimento
+.vscode/
+.idea/
+
+# Logs e cobertura de testes
+*.log
+.coverage
+htmlcov/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+# Ambientes virtuais anteriores
+.venv-antigo*/

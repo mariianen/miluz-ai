@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Treinamento e Qualidade</title>
+
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+
+    <link rel="stylesheet" href="quality.css?v=3">
+
+    <link rel="stylesheet" href="/brand.css?v=1">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img class="logo"
+                 src="logo.svg"
+                 alt="Miluz">
+
+            <div>
+
+                <h1>Milu<span>z</span></h1>
+
+                <p>Plataforma de Inteligência Conversacional</p>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            <span id="connection-status">
+                Aguardando conexão
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navigation">
+
+        <a href="/">
+            Experiência do Cliente
+        </a>
+
+        <a href="/agent.html">
+            Assistência ao Atendente
+        </a>
+
+        <a href="/quality.html" class="active">
+            Treinamento e Qualidade
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="page-intro">
+
+            <div>
+
+                <span class="eyebrow">
+                    MELHORIA CONTÍNUA
+                </span>
+
+                <h2>Central de Treinamento e Qualidade</h2>
+
+                <p>
+                    Gestão de qualidade, avaliação de respostas
+                    e melhoria contínua da inteligência conversacional.
+                </p>
+
+            </div>
+
+            <button id="refresh-button" type="button">
+                Atualizar dados
+            </button>
+
+        </section>
+
+        <!-- INDICADORES -->
+
+        <section class="metrics">
+
+            <article class="metric-card">
+
+                <p>Total de Interações</p>
+
+                <h2 id="total-interactions">—</h2>
+
+                <small>Interações registradas</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Avaliações Pendentes</p>
+
+                <h2 id="pending-reviews">—</h2>
+
+                <small>Aguardando avaliação</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Interações Avaliadas</p>
+
+                <h2 id="reviewed-interactions">—</h2>
+
+                <small>Avaliações concluídas</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Índice de Qualidade</p>
+
+                <h2 id="quality-score">—</h2>
+
+                <small>Pontuação média de qualidade</small>
+
+            </article>
+
+        </section>
+
+        <!-- MÓDULOS DE QUALIDADE -->
+
+        <section class="module-grid">
+
+            <!-- MÓDULO 01 -->
+
+            <button class="module-card active"
+                    type="button"
+                    data-module="ai-training">
+
+                <span class="module-number">01</span>
+
+                <h3>Treinamento da IA</h3>
+
+                <p>
+                    Avaliação e correção das respostas
+                    da inteligência artificial.
+                </p>
+
+                <small>Avaliação de respostas</small>
+
+            </button>
+
+            <!-- MÓDULO 02 -->
+
+            <button class="module-card"
+        type="button"
+        data-module="human-quality"
+        onclick="window.location.href='/human-quality.html'">
+
+                <span class="module-number">02</span>
+
+                <h3>Monitoria Humana</h3>
+
+                <p>
+                    Monitoramento da qualidade e conformidade
+                    dos atendimentos humanos.
+                </p>
+
+                <small>Acessar monitoria de atendimentos</small>
+
+            </button>
+
+            <!-- MÓDULO 03 -->
+
+            <button class="module-card"
+                    type="button"
+                    data-module="knowledge-base"
+                    onclick="window.location.href='/knowledge.html'">
+
+                <span class="module-number">03</span>
+
+                <h3>Base de Conhecimento</h3>
+
+                <p>
+                    Gestão de conhecimentos, procedimentos
+                    e respostas validadas.
+                </p>
+
+                <small>Acessar biblioteca de conhecimentos</small>
+
+            </button>
+
+            <!-- MÓDULO 04 -->
+
+            <button class="module-card"
+        type="button"
+        data-module="quality-analytics"
+        onclick="window.location.href='/quality-analytics.html'">
+
+                <span class="module-number">04</span>
+
+                <h3>Indicadores de Qualidade</h3>
+
+                <p>
+                    Acompanhamento de desempenho, conformidade
+                    e melhoria contínua.
+                </p>
+
+                <small>Acessar indicadores de desempenho</small>
+
+            </button>
+
+        </section>
+
+        <!-- CONTEXTO DO PEDIDO -->
+
+        <section class="context-panel">
+
+            <div>
+
+                <p>Pedido vinculado</p>
+
+                <h3 id="current-order">—</h3>
+
+            </div>
+
+            <div class="scenario-selector">
+
+                <label for="scenario-select">
+                    Cenário demonstrativo
+                </label>
+
+                <select id="scenario-select">
+
+                    <option value="1">
+                        Pedido 01 - Em transporte
+                    </option>
+
+                    <option value="2">
+                        Pedido 02 - Reembolso solicitado
+                    </option>
+
+                    <option value="3">
+                        Pedido 03 - Entrega atrasada
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- CENTRAL DE TREINAMENTO DA IA -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Avaliação das Respostas da IA</h2>
+
+                    <p>
+                        Histórico de interações para análise de qualidade.
+                    </p>
+
+                </div>
+
+                <select id="status-filter"
+                        aria-label="Filtrar avaliações">
+
+                    <option value="TODAS">
+                        Todas as interações
+                    </option>
+
+                    <option value="PENDENTE">
+                        Pendentes
+                    </option>
+
+                    <option value="AVALIADA">
+                        Avaliadas
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div id="interactions-list"
+                 class="interactions-list"
+                 aria-live="polite">
+
+                <p class="empty-state">
+                    Aguardando sincronização do histórico...
+                </p>
+
+            </div>
+
+            <p id="last-update" class="last-update">
+                Aguardando atualização
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>Miluz — Plataforma de Inteligência Conversacional</p>
+
+        <p>Ambiente demonstrativo | Dados fictícios | 2026</p>
+
+    </footer>
+
+    <script src="quality.js?v=3"></script>
+    <script src="/session.js?v=1" defer></script>
+
+</body>
+</html>

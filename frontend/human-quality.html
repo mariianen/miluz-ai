@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Monitoria Humana</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="logo.svg">
+
+    <link rel="stylesheet" href="quality.css?v=3">
+
+    <link rel="stylesheet" href="human-quality.css?v=1">
+
+    <link rel="stylesheet" href="/brand.css?v=1">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img class="logo"
+                 src="logo.svg"
+                 alt="Miluz">
+
+            <div>
+
+                <h1>Milu<span>z</span></h1>
+
+                <p>Plataforma de Inteligência Conversacional</p>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            <span id="connection-status">
+                Aguardando conexão
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navigation">
+
+        <a href="/">Experiência do Cliente</a>
+
+        <a href="/agent.html">
+            Assistência ao Atendente
+        </a>
+
+        <a href="/quality.html" class="active">
+            Treinamento e Qualidade
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="page-intro">
+
+            <div>
+
+                <span class="eyebrow">
+                    QUALIDADE E DESENVOLVIMENTO HUMANO
+                </span>
+
+                <h2>Central de Monitoria Humana</h2>
+
+                <p>
+                    Avaliação de atendimentos, desenvolvimento
+                    de equipes e acompanhamento da qualidade
+                    operacional.
+                </p>
+
+            </div>
+
+            <button id="refresh-button" type="button">
+                Atualizar dados
+            </button>
+
+        </section>
+
+        <div class="monitoring-navigation">
+
+            <a href="/quality.html" class="back-link">
+                ← Voltar para Treinamento e Qualidade
+            </a>
+
+            <span class="environment-label">
+                Ambiente demonstrativo
+            </span>
+
+        </div>
+
+        <!-- INDICADORES -->
+
+        <section class="human-metrics">
+
+            <article class="metric-card">
+
+                <p>Total de Atendimentos</p>
+
+                <h2 id="total-interactions">—</h2>
+
+                <small>Atendimentos registrados</small>
+
+            </article>
+
+            <article class="metric-card metric-pending">
+
+                <p>Avaliações Pendentes</p>
+
+                <h2 id="pending-reviews">—</h2>
+
+                <small>Aguardando monitoria</small>
+
+            </article>
+
+            <article class="metric-card metric-reviewed">
+
+                <p>Atendimentos Avaliados</p>
+
+                <h2 id="reviewed-interactions">—</h2>
+
+                <small>Monitorias concluídas</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Índice de Qualidade</p>
+
+                <h2 id="quality-score">—</h2>
+
+                <small>Pontuação média humana</small>
+
+            </article>
+
+            <article class="metric-card metric-critical">
+
+                <p>Falhas Críticas</p>
+
+                <h2 id="critical-failures">—</h2>
+
+                <small>Ocorrências identificadas</small>
+
+            </article>
+
+            <article class="metric-card metric-critical">
+
+                <p>Taxa de Falhas Críticas</p>
+
+                <h2 id="critical-rate">—</h2>
+
+                <small>Sobre atendimentos avaliados</small>
+
+            </article>
+
+        </section>
+
+        <!-- RESULTADOS DAS AVALIAÇÕES -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Resultados das Monitorias</h2>
+
+                    <p>
+                        Distribuição das avaliações realizadas
+                        pela supervisão.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="monitoring-results">
+
+                <article class="result-card approved">
+
+                    <p>Aprovadas</p>
+
+                    <h3 id="approved-reviews">—</h3>
+
+                    <small>Atendimentos aprovados</small>
+
+                </article>
+
+                <article class="result-card corrected">
+
+                    <p>Corrigidas</p>
+
+                    <h3 id="corrected-reviews">—</h3>
+
+                    <small>Atendimentos com orientações</small>
+
+                </article>
+
+                <article class="result-card rejected">
+
+                    <p>Reprovadas</p>
+
+                    <h3 id="rejected-reviews">—</h3>
+
+                    <small>Atendimentos não aprovados</small>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- REGISTRO DE ATENDIMENTO -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Registro de Atendimento Humano</h2>
+
+                    <p>
+                        Cadastre uma interação demonstrativa
+                        para avaliação da supervisão.
+                    </p>
+
+                </div>
+
+                <button id="toggle-interaction-form"
+                        type="button"
+                        aria-expanded="false">
+
+                    Novo atendimento
+
+                </button>
+
+            </div>
+
+            <form id="interaction-form"
+                  class="quality-form"
+                  hidden>
+
+                <div class="monitoring-form-grid">
+
+                    <div class="evaluation-field">
+
+                        <label for="agent-select">
+                            Atendente responsável
+                        </label>
+
+                        <select id="agent-select" required>
+
+                            <option value="">
+                                Selecione um atendente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="evaluation-field">
+
+                        <label for="channel-select">
+                            Canal de atendimento
+                        </label>
+
+                        <select id="channel-select" required>
+
+                            <option value="">
+                                Selecione o canal
+                            </option>
+
+                            <option value="CHAT">Chat</option>
+
+                            <option value="EMAIL">E-mail</option>
+
+                            <option value="WHATSAPP">WhatsApp</option>
+
+                            <option value="MARKETPLACE">
+                                Marketplace
+                            </option>
+
+                            <option value="TELEFONE">
+                                Telefone
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="evaluation-field">
+
+                        <label for="intent-select">
+                            Intenção do atendimento
+                        </label>
+
+                        <select id="intent-select" required>
+
+                            <option value="">
+                                Selecione a intenção
+                            </option>
+
+                            <option value="RASTREIO_ENTREGA">
+                                Rastreamento e entrega
+                            </option>
+
+                            <option value="PAGAMENTO_REEMBOLSO">
+                                Pagamento e reembolso
+                            </option>
+
+                            <option value="TROCA_DEVOLUCAO">
+                                Troca e devolução
+                            </option>
+
+                            <option value="CONSULTA_BRINQUEDO_PRESENTE">
+                                Consulta de produtos
+                            </option>
+
+                            <option value="DUVIDA_POLITICA">
+                                Políticas de atendimento
+                            </option>
+
+                            <option value="TRANSBORDO_HUMANO">
+                                Atendimento humano
+                            </option>
+
+                            <option value="INTENCAO_INDEFINIDA">
+                                Outras solicitações
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="customer-message">
+                        Mensagem do cliente
+                    </label>
+
+                    <textarea id="customer-message"
+                              rows="4"
+                              maxlength="2000"
+                              placeholder="Insira uma mensagem fictícia do cliente."
+                              required></textarea>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="agent-response">
+                        Resposta do atendente
+                    </label>
+
+                    <textarea id="agent-response"
+                              rows="6"
+                              maxlength="5000"
+                              placeholder="Insira a resposta demonstrativa do atendente."
+                              required></textarea>
+
+                </div>
+
+                <label class="checkbox-field">
+
+                    <input id="privacy-confirmation"
+                           type="checkbox"
+                           required>
+
+                    Confirmo que o atendimento contém
+                    somente informações demonstrativas,
+                    sem dados pessoais ou confidenciais.
+
+                </label>
+
+                <div id="interaction-message"
+                     class="form-message"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+                <button id="register-interaction-button"
+                        type="submit"
+                        class="evaluation-submit">
+
+                    Registrar atendimento
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- HISTÓRICO E MONITORIA -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Avaliação dos Atendimentos Humanos</h2>
+
+                    <p>
+                        Histórico de interações e registros
+                        de qualidade da supervisão.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="monitoring-filters">
+
+                <div class="evaluation-field">
+
+                    <label for="interaction-search">
+                        Pesquisar atendimento
+                    </label>
+
+                    <input id="interaction-search"
+                           type="search"
+                           placeholder="Atendente, mensagem ou resposta...">
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="agent-filter">
+                        Atendente
+                    </label>
+
+                    <select id="agent-filter">
+
+                        <option value="TODOS">
+                            Todos os atendentes
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="status-filter">
+                        Situação da avaliação
+                    </label>
+
+                    <select id="status-filter">
+
+                        <option value="TODAS">
+                            Todas as interações
+                        </option>
+
+                        <option value="PENDENTE">
+                            Pendentes
+                        </option>
+
+                        <option value="AVALIADA">
+                            Avaliadas
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="interaction-results"
+               class="monitoring-count">
+
+                Aguardando consulta...
+
+            </p>
+
+            <div id="interactions-list"
+                 class="interactions-list"
+                 aria-live="polite">
+
+                <p class="empty-state">
+
+                    Aguardando sincronização dos atendimentos...
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- DESEMPENHO POR CRITÉRIO -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Desempenho por Critério</h2>
+
+                    <p>
+                        Acompanhamento dos seis critérios
+                        de qualidade operacional.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="criteria-performance"
+                 class="criteria-performance">
+
+                <p class="empty-state">
+
+                    Nenhuma avaliação registrada.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- DESEMPENHO INDIVIDUAL -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Desempenho por Atendente</h2>
+
+                    <p>
+                        Indicadores individuais para
+                        desenvolvimento e melhoria contínua.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="monitoring-table-wrapper">
+
+                <table class="monitoring-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Atendente</th>
+
+                            <th scope="col">Avaliações</th>
+
+                            <th scope="col">Índice de Qualidade</th>
+
+                            <th scope="col">Falhas Críticas</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="agent-performance">
+
+                        <tr>
+
+                            <td colspan="4"
+                                class="empty-state">
+
+                                Nenhuma monitoria registrada.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="last-update"
+               class="last-update">
+
+                Aguardando atualização
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>Miluz — Plataforma de Inteligência Conversacional</p>
+
+        <p>Ambiente demonstrativo | Dados fictícios | 2026</p>
+
+    </footer>
+
+    <script src="human-quality.js?v=1"></script>
+
+    <script src="/session.js?v=1" defer></script>
+
+</body>
+
+</html>

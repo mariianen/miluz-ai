@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Acesso à Plataforma</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="logo.svg">
+
+    <link rel="stylesheet" href="login.css?v=1">
+
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- APRESENTAÇÃO INSTITUCIONAL -->
+
+        <section class="presentation-panel">
+
+            <div class="presentation-content">
+
+                <div class="brand">
+
+                    <img src="logo.svg"
+                         alt="Miluz"
+                         class="logo">
+
+                    <h1>Milu<span>z</span></h1>
+
+                </div>
+
+                <p class="brand-subtitle">
+                    Plataforma de Inteligência Conversacional
+                </p>
+
+                <span class="eyebrow">
+                    INTELIGÊNCIA • CONEXÃO • CONFIANÇA
+                </span>
+
+                <h2>
+                    Transformando conversas
+                    em experiências inteligentes.
+                </h2>
+
+                <p class="presentation-description">
+
+                    Inteligência artificial, supervisão humana
+                    e gestão de conhecimento em uma única
+                    plataforma de atendimento.
+
+                </p>
+
+                <div class="features">
+
+                    <article class="feature">
+
+                        <span class="feature-number">01</span>
+
+                        <div>
+
+                            <h3>Inteligência Conversacional</h3>
+
+                            <p>
+                                Atendimento automatizado
+                                e contextualizado.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="feature">
+
+                        <span class="feature-number">02</span>
+
+                        <div>
+
+                            <h3>Supervisão Humana</h3>
+
+                            <p>
+                                Assistência ao atendente,
+                                qualidade e conformidade.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="feature">
+
+                        <span class="feature-number">03</span>
+
+                        <div>
+
+                            <h3>Gestão do Conhecimento</h3>
+
+                            <p>
+                                Conhecimentos revisados,
+                                validados e rastreáveis.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+            <footer class="presentation-footer">
+
+                Miluz © 2026 |
+                Plataforma de Inteligência Conversacional
+
+            </footer>
+
+        </section>
+
+        <!-- AUTENTICAÇÃO -->
+
+        <section class="authentication-panel">
+
+            <div class="login-card">
+
+                <div class="login-brand">
+
+                    <img src="logo.svg"
+                         alt="Miluz"
+                         class="login-logo">
+
+                    <h2>Milu<span>z</span></h2>
+
+                    <p>
+                        Plataforma de Inteligência Conversacional
+                    </p>
+
+                </div>
+
+                <div class="login-heading">
+
+                    <span class="login-eyebrow">
+                        ACESSO À PLATAFORMA
+                    </span>
+
+                    <h2>Bem-vindo à Miluz!</h2>
+
+                    <p>
+                        Informe suas credenciais para continuar.
+                    </p>
+
+                </div>
+
+                <!-- FORMULÁRIO -->
+
+                <form id="login-form">
+
+                    <div class="form-field">
+
+                        <label for="email">
+                            E-mail
+                        </label>
+
+                        <input id="email"
+                               name="email"
+                               type="email"
+                               autocomplete="username"
+                               maxlength="254"
+                               placeholder="Digite seu e-mail"
+                               required>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="password">
+                            Senha
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input id="password"
+                                   name="password"
+                                   type="password"
+                                   autocomplete="current-password"
+                                   maxlength="128"
+                                   placeholder="Digite sua senha"
+                                   required>
+
+                            <button id="toggle-password"
+                                    class="toggle-password"
+                                    type="button"
+                                    aria-label="Mostrar senha"
+                                    aria-pressed="false">
+
+                                Mostrar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MENSAGENS -->
+
+                    <div id="login-message"
+                         class="login-message"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+                    <!-- BOTÃO DE ACESSO -->
+
+                    <button id="login-button"
+                            class="login-button"
+                            type="submit">
+
+                        Entrar na plataforma
+
+                    </button>
+
+                </form>
+
+                <div class="security-information">
+
+                    <span class="security-icon">✓</span>
+
+                    <p>
+                        Autenticação com credenciais protegidas.
+                    </p>
+
+                </div>
+
+                <div class="login-footer">
+
+                    <span class="environment-dot"></span>
+
+                    Ambiente demonstrativo
+
+                </div>
+
+                <p class="copyright">
+
+                    Miluz © 2026 — Todos os direitos reservados.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="login.js?v=1"></script>
+
+</body>
+
+</html>

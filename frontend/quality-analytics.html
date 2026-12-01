@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Indicadores de Qualidade</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="logo.svg">
+
+    <link rel="stylesheet" href="quality.css?v=3">
+
+    <link rel="stylesheet" href="quality-analytics.css?v=1">
+
+    <link rel="stylesheet" href="/brand.css?v=1">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img class="logo"
+                 src="logo.svg"
+                 alt="Miluz">
+
+            <div>
+
+                <h1>Milu<span>z</span></h1>
+
+                <p>Plataforma de Inteligência Conversacional</p>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            <span id="connection-status">
+                Aguardando conexão
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navigation">
+
+        <a href="/">Experiência do Cliente</a>
+
+        <a href="/agent.html">
+            Assistência ao Atendente
+        </a>
+
+        <a href="/quality.html" class="active">
+            Treinamento e Qualidade
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="page-intro">
+
+            <div>
+
+                <span class="eyebrow">
+                    INTELIGÊNCIA ANALÍTICA E GOVERNANÇA
+                </span>
+
+                <h2>Indicadores Avançados de Qualidade</h2>
+
+                <p>
+                    Visão consolidada do desempenho da inteligência
+                    artificial, atendimento humano e gestão do conhecimento.
+                </p>
+
+            </div>
+
+            <button id="refresh-button" type="button">
+                Atualizar indicadores
+            </button>
+
+        </section>
+
+        <div class="analytics-navigation">
+
+            <a href="/quality.html" class="back-link">
+                ← Voltar para Treinamento e Qualidade
+            </a>
+
+            <span class="environment-label">
+                Ambiente demonstrativo
+            </span>
+
+        </div>
+
+        <!-- INDICADORES CONSOLIDADOS -->
+
+        <section class="analytics-metrics">
+
+            <article class="metric-card">
+
+                <p>Total de Avaliações</p>
+
+                <h2 id="total-reviews">—</h2>
+
+                <small>Avaliações consolidadas</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Qualidade Consolidada</p>
+
+                <h2 id="overall-quality">—</h2>
+
+                <small>Média ponderada das avaliações</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Qualidade da IA</p>
+
+                <h2 id="ai-quality">—</h2>
+
+                <small>Respostas automatizadas</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Qualidade Humana</p>
+
+                <h2 id="human-quality">—</h2>
+
+                <small>Atendimentos avaliados</small>
+
+            </article>
+
+            <article class="metric-card metric-critical">
+
+                <p>Falhas Críticas</p>
+
+                <h2 id="critical-failures">—</h2>
+
+                <small>Ocorrências identificadas</small>
+
+            </article>
+
+            <article class="metric-card metric-critical">
+
+                <p>Taxa de Falhas Críticas</p>
+
+                <h2 id="critical-rate">—</h2>
+
+                <small>Sobre o total avaliado</small>
+
+            </article>
+
+        </section>
+
+        <!-- MENSAGENS DO SISTEMA -->
+
+        <div id="analytics-message"
+             class="analytics-message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <!-- COMPARATIVO GERAL -->
+
+        <section class="analytics-grid">
+
+            <article class="training-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>IA versus Atendimento Humano</h2>
+
+                        <p>
+                            Comparativo dos índices médios
+                            de qualidade.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="comparison-chart">
+
+                    <div class="comparison-item">
+
+                        <div class="comparison-heading">
+
+                            <span>Inteligência Artificial</span>
+
+                            <strong id="ai-comparison-value">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="comparison-track">
+
+                            <div id="ai-comparison-bar"
+                                 class="comparison-fill ai-fill">
+                            </div>
+
+                        </div>
+
+                        <small id="ai-review-count">
+                            Aguardando avaliações
+                        </small>
+
+                    </div>
+
+                    <div class="comparison-item">
+
+                        <div class="comparison-heading">
+
+                            <span>Atendimento Humano</span>
+
+                            <strong id="human-comparison-value">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="comparison-track">
+
+                            <div id="human-comparison-bar"
+                                 class="comparison-fill human-fill">
+                            </div>
+
+                        </div>
+
+                        <small id="human-review-count">
+                            Aguardando avaliações
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="analytics-insight">
+
+                    <span>DIFERENÇA DE QUALIDADE</span>
+
+                    <h3 id="quality-difference">—</h3>
+
+                    <p id="quality-insight">
+                        Aguardando dados para análise comparativa.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- DISTRIBUIÇÃO DAS AVALIAÇÕES -->
+
+            <article class="training-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>Distribuição das Avaliações</h2>
+
+                        <p>
+                            Participação de cada modalidade
+                            no total avaliado.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="distribution-container">
+
+                    <div id="distribution-chart"
+                         class="distribution-chart"
+                         role="img"
+                         aria-label="Distribuição das avaliações">
+
+                        <div class="distribution-center">
+
+                            <strong id="distribution-total">—</strong>
+
+                            <small>Avaliações</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <div class="legend-item">
+
+                        <span class="legend-dot ai-dot"></span>
+
+                        <span>Inteligência Artificial</span>
+
+                        <strong id="distribution-ai">—</strong>
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="legend-dot human-dot"></span>
+
+                        <span>Atendimento Humano</span>
+
+                        <strong id="distribution-human">—</strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- RESULTADOS DAS AVALIAÇÕES -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Resultados das Avaliações</h2>
+
+                    <p>
+                        Comparativo de aprovação, correção
+                        e reprovação por modalidade.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="analytics-table-wrapper">
+
+                <table class="analytics-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Modalidade</th>
+
+                            <th>Avaliadas</th>
+
+                            <th>Aprovadas</th>
+
+                            <th>Corrigidas</th>
+
+                            <th>Reprovadas</th>
+
+                            <th>Falhas críticas</th>
+
+                            <th>Taxa de aprovação</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="results-table">
+
+                        <tr>
+
+                            <td colspan="7" class="empty-state">
+                                Aguardando indicadores...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- COMPARATIVO POR CRITÉRIO -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Desempenho por Critério de Qualidade</h2>
+
+                    <p>
+                        Análise comparativa dos seis critérios
+                        utilizados nas avaliações.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="criteria-legend">
+
+                <span>
+
+                    <i class="legend-dot ai-dot"></i>
+
+                    Inteligência Artificial
+
+                </span>
+
+                <span>
+
+                    <i class="legend-dot human-dot"></i>
+
+                    Atendimento Humano
+
+                </span>
+
+            </div>
+
+            <div id="criteria-comparison"
+                 class="criteria-comparison">
+
+                <p class="empty-state">
+                    Aguardando avaliações...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- DESEMPENHO INDIVIDUAL -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Desempenho Individual dos Atendentes</h2>
+
+                    <p>
+                        Indicadores de desenvolvimento
+                        e qualidade das equipes.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="analytics-table-wrapper">
+
+                <table class="analytics-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Atendente</th>
+
+                            <th>Total de avaliações</th>
+
+                            <th>Índice de qualidade</th>
+
+                            <th>Falhas críticas</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="agent-performance">
+
+                        <tr>
+
+                            <td colspan="4" class="empty-state">
+                                Nenhuma avaliação disponível.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- APROVEITAMENTO DAS SUGESTÕES DA IA -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Aproveitamento das Sugestões da IA</h2>
+
+                    <p>
+                        Acompanhamento da aceitação das sugestões
+                        durante a supervisão humana.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="suggestions-metrics">
+
+                <article class="analytics-result-card">
+
+                    <p>Total de Sugestões</p>
+
+                    <h3 id="total-suggestions">—</h3>
+
+                    <small>Sugestões geradas</small>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Taxa de Aceitação</p>
+
+                    <h3 id="suggestion-acceptance">—</h3>
+
+                    <small>Aprovadas ou editadas</small>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Aprovação Direta</p>
+
+                    <h3 id="suggestion-approval">—</h3>
+
+                    <small>Aceitas sem alterações</small>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Taxa de Edição</p>
+
+                    <h3 id="suggestion-editing">—</h3>
+
+                    <small>Sugestões corrigidas</small>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Taxa de Descarte</p>
+
+                    <h3 id="suggestion-rejection">—</h3>
+
+                    <small>Sugestões rejeitadas</small>
+
+                </article>
+
+            </div>
+
+            <p id="suggestions-summary"
+               class="analytics-note">
+
+                Aguardando integração dos indicadores de sugestões.
+
+            </p>
+
+        </section>
+
+        <!-- GOVERNANÇA DO CONHECIMENTO -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Governança da Base de Conhecimento</h2>
+
+                    <p>
+                        Indicadores de validação, organização
+                        e utilização dos conhecimentos.
+                    </p>
+
+                </div>
+
+                <a href="/knowledge.html" class="analytics-link">
+                    Acessar biblioteca
+                </a>
+
+            </div>
+
+            <div class="knowledge-metrics">
+
+                <article class="analytics-result-card">
+
+                    <p>Total de Conhecimentos</p>
+
+                    <h3 id="knowledge-total">—</h3>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Validados</p>
+
+                    <h3 id="knowledge-validated">—</h3>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Pendentes</p>
+
+                    <h3 id="knowledge-pending">—</h3>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Rejeitados</p>
+
+                    <h3 id="knowledge-rejected">—</h3>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Arquivados</p>
+
+                    <h3 id="knowledge-archived">—</h3>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Taxa de Validação</p>
+
+                    <h3 id="knowledge-validation-rate">—</h3>
+
+                </article>
+
+                <article class="analytics-result-card">
+
+                    <p>Total de Utilizações</p>
+
+                    <h3 id="knowledge-uses">—</h3>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- METODOLOGIA -->
+
+        <section class="training-panel methodology-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Metodologia dos Indicadores</h2>
+
+                    <p>
+                        Transparência e rastreabilidade
+                        dos resultados apresentados.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="methodology-grid">
+
+                <article>
+
+                    <h3>Qualidade Consolidada</h3>
+
+                    <p>
+                        Média ponderada pela quantidade de
+                        avaliações da inteligência artificial
+                        e dos atendimentos humanos.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <h3>Critérios de Avaliação</h3>
+
+                    <p>
+                        Assertividade, procedimentos, resolução,
+                        empatia, clareza e segurança, com pesos
+                        específicos para cada critério.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <h3>Falhas Críticas</h3>
+
+                    <p>
+                        Uma falha crítica exige reprovação,
+                        independentemente da pontuação obtida.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <h3>Base Demonstrativa</h3>
+
+                    <p>
+                        Os indicadores utilizam dados fictícios
+                        registrados na plataforma e não representam
+                        resultados de uma operação comercial real.
+                        Registros manuais da IA identificados como
+                        TESTE- são excluídos do cálculo consolidado.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <p id="last-update" class="last-update">
+
+                Aguardando atualização
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>Miluz — Plataforma de Inteligência Conversacional</p>
+
+        <p>Ambiente demonstrativo | Dados fictícios | 2026</p>
+
+    </footer>
+
+    <script src="quality-analytics.js?v=1"></script>
+
+    <script src="/session.js?v=1" defer></script>
+
+</body>
+
+</html>

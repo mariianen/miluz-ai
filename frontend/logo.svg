@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 80 80"
+     role="img"
+     aria-label="Logotipo Miluz">
+
+    <title>Miluz</title>
+
+    <rect
+        width="80"
+        height="80"
+        rx="20"
+        fill="#106EBE"
+    />
+
+    <path
+        d="M18 50 V27 L32 43 L46 27 V50"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+
+    <path
+        d="M61 13 Q62 26 73 27
+           Q62 29 61 41
+           Q59 29 48 27
+           Q59 25 61 13Z"
+        fill="#0FFCBE"
+    />
+
+    <path
+        d="M26 60 H54"
+        stroke="#0FFCBE"
+        stroke-width="4"
+        stroke-linecap="round"
+    />
+
+</svg>

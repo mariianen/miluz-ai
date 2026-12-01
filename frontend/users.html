@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Gestão de Usuários</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="logo.svg">
+
+    <link rel="stylesheet" href="quality.css?v=3">
+
+    <link rel="stylesheet" href="users.css?v=1">
+
+    <link rel="stylesheet" href="/brand.css?v=1">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img class="logo"
+                 src="logo.svg"
+                 alt="Miluz">
+
+            <div>
+
+                <h1>Milu<span>z</span></h1>
+
+                <p>Plataforma de Inteligência Conversacional</p>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            <span id="connection-status">
+                Aguardando conexão
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navigation">
+
+        <a href="/">Experiência do Cliente</a>
+
+        <a href="/agent.html">
+            Assistência ao Atendente
+        </a>
+
+        <a href="/quality.html">
+            Treinamento e Qualidade
+        </a>
+
+        <a href="/users.html" class="active">
+            Gestão de Usuários
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="page-intro">
+
+            <div>
+
+                <span class="eyebrow">
+                    ADMINISTRAÇÃO E SEGURANÇA
+                </span>
+
+                <h2>Gestão de Usuários</h2>
+
+                <p>
+                    Gerenciamento de contas, perfis
+                    e permissões de acesso à Miluz.
+                </p>
+
+            </div>
+
+            <button id="refresh-button" type="button">
+
+                Atualizar dados
+
+            </button>
+
+        </section>
+
+        <!-- INDICADORES -->
+
+        <section class="users-metrics">
+
+            <article class="metric-card">
+
+                <p>Total de Usuários</p>
+
+                <h2 id="total-users">—</h2>
+
+                <small>Contas cadastradas</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Administradores</p>
+
+                <h2 id="total-admins">—</h2>
+
+                <small>Gestão da plataforma</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Supervisores</p>
+
+                <h2 id="total-supervisors">—</h2>
+
+                <small>Qualidade e governança</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Atendentes</p>
+
+                <h2 id="total-agents">—</h2>
+
+                <small>Operação de atendimento</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Clientes</p>
+
+                <h2 id="total-customers">—</h2>
+
+                <small>Experiência conversacional</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Usuários Ativos</p>
+
+                <h2 id="active-users">—</h2>
+
+                <small>Contas habilitadas</small>
+
+            </article>
+
+        </section>
+
+        <!-- PERFIS DE ACESSO -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Perfis e Permissões</h2>
+
+                    <p>
+                        Controle de acesso baseado
+                        nas responsabilidades de cada usuário.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="roles-grid">
+
+                <article class="role-card">
+
+                    <span class="role-number">01</span>
+
+                    <h3>Cliente</h3>
+
+                    <p>
+                        Experiência do cliente e atendimento
+                        pela assistente virtual.
+                    </p>
+
+                </article>
+
+                <article class="role-card">
+
+                    <span class="role-number">02</span>
+
+                    <h3>Atendente</h3>
+
+                    <p>
+                        Gestão de atendimentos e assistência
+                        por inteligência artificial.
+                    </p>
+
+                </article>
+
+                <article class="role-card">
+
+                    <span class="role-number">03</span>
+
+                    <h3>Supervisor</h3>
+
+                    <p>
+                        Avaliação de qualidade, monitoria
+                        e validação de conhecimentos.
+                    </p>
+
+                </article>
+
+                <article class="role-card">
+
+                    <span class="role-number">04</span>
+
+                    <h3>Administrador</h3>
+
+                    <p>
+                        Acesso administrativo e gerenciamento
+                        dos usuários da plataforma.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CADASTRO DE USUÁRIOS -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Cadastro de Usuários</h2>
+
+                    <p>
+                        Crie contas e atribua
+                        os respectivos perfis de acesso.
+                    </p>
+
+                </div>
+
+                <button id="toggle-user-form"
+                        type="button"
+                        aria-expanded="false">
+
+                    Novo usuário
+
+                </button>
+
+            </div>
+
+            <form id="user-form"
+                  class="quality-form"
+                  hidden>
+
+                <div class="users-form-grid">
+
+                    <div class="evaluation-field">
+
+                        <label for="user-name">
+                            Nome completo
+                        </label>
+
+                        <input id="user-name"
+                               type="text"
+                               maxlength="150"
+                               placeholder="Nome do usuário"
+                               required>
+
+                    </div>
+
+                    <div class="evaluation-field">
+
+                        <label for="user-email">
+                            E-mail
+                        </label>
+
+                        <input id="user-email"
+                               type="email"
+                               maxlength="254"
+                               placeholder="usuario@miluz.local"
+                               required>
+
+                    </div>
+
+                    <div class="evaluation-field">
+
+                        <label for="user-role">
+                            Perfil de acesso
+                        </label>
+
+                        <select id="user-role" required>
+
+                            <option value="">
+                                Selecione um perfil
+                            </option>
+
+                            <option value="CLIENTE">
+                                Cliente
+                            </option>
+
+                            <option value="ATENDENTE">
+                                Atendente
+                            </option>
+
+                            <option value="SUPERVISOR">
+                                Supervisor
+                            </option>
+
+                            <option value="ADMINISTRADOR">
+                                Administrador
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="evaluation-field">
+
+                        <label for="user-password">
+                            Senha inicial
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input id="user-password"
+                                   type="password"
+                                   minlength="12"
+                                   maxlength="128"
+                                   autocomplete="new-password"
+                                   placeholder="Mínimo de 12 caracteres"
+                                   required>
+
+                            <button id="toggle-user-password"
+                                    type="button"
+                                    class="password-toggle"
+                                    aria-pressed="false">
+
+                                Mostrar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="evaluation-field">
+
+                        <label for="confirm-password">
+                            Confirme a senha
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input id="confirm-password"
+                                   type="password"
+                                   minlength="12"
+                                   maxlength="128"
+                                   autocomplete="new-password"
+                                   placeholder="Repita a senha"
+                                   required>
+
+                            <button id="toggle-confirm-password"
+                                    type="button"
+                                    class="password-toggle"
+                                    aria-pressed="false">
+
+                                Mostrar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="security-notice">
+
+                    Utilize uma senha exclusiva.
+                    As senhas são armazenadas por hash
+                    e não são exibidas na lista de usuários.
+
+                </p>
+
+                <div id="user-form-message"
+                     class="form-message"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+                <button id="create-user-button"
+                        class="evaluation-submit"
+                        type="submit">
+
+                    Cadastrar usuário
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- LISTAGEM DE USUÁRIOS -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Usuários da Plataforma</h2>
+
+                    <p>
+                        Consulte os usuários cadastrados
+                        e seus respectivos perfis.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FILTROS -->
+
+            <div class="users-filters">
+
+                <div class="evaluation-field">
+
+                    <label for="users-search">
+                        Pesquisar usuário
+                    </label>
+
+                    <input id="users-search"
+                           type="search"
+                           placeholder="Nome ou e-mail...">
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="role-filter">
+                        Perfil
+                    </label>
+
+                    <select id="role-filter">
+
+                        <option value="TODOS">
+                            Todos os perfis
+                        </option>
+
+                        <option value="CLIENTE">
+                            Cliente
+                        </option>
+
+                        <option value="ATENDENTE">
+                            Atendente
+                        </option>
+
+                        <option value="SUPERVISOR">
+                            Supervisor
+                        </option>
+
+                        <option value="ADMINISTRADOR">
+                            Administrador
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="active-filter">
+                        Situação
+                    </label>
+
+                    <select id="active-filter">
+
+                        <option value="TODOS">
+                            Todas as situações
+                        </option>
+
+                        <option value="ATIVO">
+                            Ativos
+                        </option>
+
+                        <option value="INATIVO">
+                            Inativos
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="users-results"
+               class="users-results">
+
+                Aguardando consulta...
+
+            </p>
+
+            <!-- TABELA -->
+
+            <div class="users-table-wrapper">
+
+                <table class="users-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">ID</th>
+
+                            <th scope="col">Usuário</th>
+
+                            <th scope="col">E-mail</th>
+
+                            <th scope="col">Perfil</th>
+
+                            <th scope="col">Situação</th>
+
+                            <th scope="col">Cadastro</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="users-list">
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="empty-state">
+
+                                Aguardando sincronização...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="last-update"
+               class="last-update">
+
+                Aguardando atualização
+
+            </p>
+
+        </section>
+
+        <!-- ALTERAÇÃO DE SENHA -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Segurança da Minha Conta</h2>
+
+                    <p>
+                        Gerenciamento das credenciais
+                        do usuário autenticado.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form id="change-password-form"
+                  class="quality-form">
+
+                <div class="evaluation-field">
+
+                    <label for="current-password">
+                        Senha atual
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input id="current-password"
+                               type="password"
+                               autocomplete="current-password"
+                               maxlength="128"
+                               required>
+
+                        <button type="button"
+                                id="toggle-current-password"
+                                class="password-toggle"
+                                aria-pressed="false">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="new-password">
+                        Nova senha
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input id="new-password"
+                               type="password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                id="toggle-new-password"
+                                class="password-toggle"
+                                aria-pressed="false">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="confirm-new-password">
+                        Confirme a nova senha
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input id="confirm-new-password"
+                               type="password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                id="toggle-new-confirmation"
+                                class="password-toggle"
+                                aria-pressed="false">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="password-message"
+                     class="form-message"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+                <button id="change-password-button"
+                        class="evaluation-submit"
+                        type="submit"
+                        disabled>
+
+                    Alterar minha senha
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>Miluz — Plataforma de Inteligência Conversacional</p>
+
+        <p>Ambiente demonstrativo | Dados fictícios | 2026</p>
+
+    </footer>
+
+    <script src="users.js?v=1"></script>
+
+    <script src="/session.js?v=1" defer></script>
+
+</body>
+
+</html>

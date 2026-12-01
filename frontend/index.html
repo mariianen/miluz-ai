@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Plataforma de Inteligência Conversacional</title>
+
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+
+    <link rel="stylesheet" href="/style.css?v=2">
+    <link rel="stylesheet" href="/brand.css?v=1">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img class="logo"
+                 src="logo.svg"
+                 alt="Miluz">
+
+            <div>
+
+                <h1>Milu<span>z</span></h1>
+
+                <p>Plataforma de Inteligência Conversacional</p>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            <span id="system-status">
+                Aguardando conexão
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navigation">
+
+        <a href="/" class="active">
+            Experiência do Cliente
+        </a>
+
+        <a href="/agent.html">
+            Assistência ao Atendente
+        </a>
+
+        <a href="/quality.html">
+            Treinamento e Qualidade
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- INDICADORES TÉCNICOS -->
+
+        <section class="metrics">
+
+            <div class="metric-card">
+
+                <p>Testes Automatizados</p>
+
+                <h2>19/19</h2>
+
+                <small>Último resultado registrado</small>
+
+            </div>
+
+            <div class="metric-card">
+
+                <p>Classificação de Intenções</p>
+
+                <h2>07</h2>
+
+                <small>Intenções configuradas</small>
+
+            </div>
+
+            <div class="metric-card">
+
+                <p>Banco de Dados</p>
+
+                <h2>SQLite</h2>
+
+                <small>Catálogo e pedidos integrados</small>
+
+            </div>
+
+            <div class="metric-card">
+
+                <p>Arquitetura de IA</p>
+
+                <h2>Híbrida</h2>
+
+                <small id="architecture-status">
+                    Aguardando sincronização
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- INDICADORES DE ATENDIMENTO -->
+
+        <section class="analytics-panel">
+
+            <div class="analytics-header">
+
+                <div>
+
+                    <h2>Indicadores de Atendimento</h2>
+
+                    <p>Monitoramento operacional de atendimento</p>
+
+                </div>
+
+                <div class="analytics-live">
+
+                    <span class="live-dot"></span>
+
+                    <span id="analytics-status">
+                        Aguardando dados
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card">
+
+                    <p>Mensagens processadas</p>
+
+                    <h3 id="total-messages">—</h3>
+
+                    <small>Volume de interações</small>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <p>Tempo médio</p>
+
+                    <h3 id="average-response">—</h3>
+
+                    <small>Processamento interno</small>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <p>Consultas ao catálogo</p>
+
+                    <h3 id="catalog-queries">—</h3>
+
+                    <small>Acionamentos da ferramenta</small>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <p>Transferências solicitadas</p>
+
+                    <h3 id="total-handoffs">—</h3>
+
+                    <small>Solicitações de suporte humano</small>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <p>Taxa de reconhecimento</p>
+
+                    <h3 id="recognition-rate">—</h3>
+
+                    <small>Intenções identificadas</small>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <p>Intenções indefinidas</p>
+
+                    <h3 id="undefined-intents">—</h3>
+
+                    <small>Mensagens não classificadas</small>
+
+                </div>
+
+            </div>
+
+            <p class="analytics-update"
+               id="analytics-update">
+
+                Aguardando atualização dos indicadores
+
+            </p>
+
+            <!-- DISTRIBUIÇÃO DE INTENÇÕES -->
+
+            <div class="intent-distribution">
+
+                <div class="intent-distribution-header">
+
+                    <h3>Distribuição de Intenções</h3>
+
+                    <p>Distribuição das intenções conversacionais</p>
+
+                </div>
+
+                <div id="intent-chart">
+
+                    <p class="intent-chart-empty">
+                        Aguardando dados de processamento...
+                    </p>
+
+                </div>
+
+                <div id="intent-chart-update">
+
+                    Aguardando sincronização
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ÁREA DE TRABALHO -->
+
+        <div class="workspace">
+
+            <!-- ASSISTENTE VIRTUAL -->
+
+            <section class="chat-panel">
+
+                <div class="panel-header chat-header">
+
+                    <div>
+
+                        <h2>Assistente virtual</h2>
+
+                        <p>Atendimento e Inteligência Artificial</p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="new-chat-button"
+                        class="new-chat-button"
+                        title="Reiniciar a conversa">
+
+                        <span aria-hidden="true">+</span>
+
+                        Nova conversa
+
+                    </button>
+
+                </div>
+
+                <!-- HISTÓRICO DA CONVERSA -->
+
+                <div
+                    class="chat-messages"
+                    id="chat-messages"
+                    role="log"
+                    aria-label="Histórico da conversa"
+                    aria-live="polite">
+
+                    <div class="message bot-message">
+
+                        <strong>Miluz</strong>
+
+                        <p>
+                            Olá! Sou a Miluz, sua assistente virtual.
+                            Como posso ajudar você hoje?
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- ATALHOS DE ATENDIMENTO -->
+
+                <div class="quick-actions">
+
+                    <button
+                        type="button"
+                        data-message="Quero comprar um presente">
+
+                        Comprar presente
+
+                    </button>
+
+                    <button
+                        type="button"
+                        data-message="Onde está meu pedido?">
+
+                        Rastrear pedido
+
+                    </button>
+
+                    <button
+                        type="button"
+                        data-message="Quero solicitar uma devolução">
+
+                        Trocas e devoluções
+
+                    </button>
+
+                    <button
+                        type="button"
+                        data-message="Quero meu reembolso">
+
+                        Reembolso
+
+                    </button>
+
+                    <button
+                        type="button"
+                        data-message="Qual é a política de garantia?">
+
+                        Garantia
+
+                    </button>
+
+                    <button
+                        type="button"
+                        data-message="Quero falar com um atendente">
+
+                        Atendimento humano
+
+                    </button>
+
+                </div>
+
+                <!-- ENVIO DE MENSAGENS -->
+
+                <form class="chat-input" id="chat-form">
+
+                    <input
+                        type="file"
+                        id="attachment-input"
+                        accept=".jpg,.jpeg,.png,.webp,.mp4,.webm"
+                        multiple
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        id="attachment-button"
+                        class="attachment-button"
+                        title="Anexar imagens e vídeos"
+                        aria-label="Anexar arquivos"
+                    >
+
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="23"
+                            height="23"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l10.61-10.6a4 4 0 0 1 5.66 5.65L9.41 17.41a2 2 0 0 1-2.83-2.83l9.19-9.19"/>
+
+                        </svg>
+
+                    </button>
+
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="Digite sua mensagem..."
+                        aria-label="Digite sua mensagem"
+                        autocomplete="off"
+                        maxlength="2000"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        id="send-button">
+
+                        Enviar
+
+                    </button>
+
+                </form>
+
+                <p class="attachment-info">
+
+                    Anexe até 5 arquivos por envio.
+                    Imagens: até 10 MB | Vídeos: até 50 MB.
+
+                </p>
+
+            </section>
+
+            <!-- PAINEL TÉCNICO -->
+
+            <aside class="developer-panel">
+
+                <div class="panel-header">
+
+                    <h2>Painel Técnico</h2>
+
+                    <p>Monitoramento e Integração da IA</p>
+
+                </div>
+
+                <!-- GESTÃO DE PEDIDOS -->
+
+                <section class="order-panel">
+
+                    <div class="order-header">
+
+                        <h2>Gestão de Pedidos</h2>
+
+                        <p>Contexto do cliente e informações da compra</p>
+
+                        <span class="order-demo">
+
+                            Ambiente demonstrativo
+
+                        </span>
+
+                    </div>
+
+                    <!-- SELETOR DE CENÁRIOS -->
+
+                    <div class="order-selector">
+
+                        <label for="scenario-select">
+
+                            Cenário de atendimento
+
+                        </label>
+
+                        <select id="scenario-select">
+
+                            <option value="1">
+
+                                Pedido 01 - Em transporte
+
+                            </option>
+
+                            <option value="2">
+
+                                Pedido 02 - Reembolso solicitado
+
+                            </option>
+
+                            <option value="3" selected>
+
+                                Pedido 03 - Entrega atrasada
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- INFORMAÇÕES DO PEDIDO -->
+
+                    <div class="order-information">
+
+                        <small>Pedido vinculado</small>
+
+                        <h3 id="order-number">—</h3>
+
+                        <div class="order-field">
+
+                            <span>Cliente</span>
+
+                            <strong id="order-customer">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Produto</span>
+
+                            <strong id="order-product">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Valor da compra</span>
+
+                            <strong id="order-price">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Canal de venda</span>
+
+                            <strong id="order-channel">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Data da compra</span>
+
+                            <strong id="order-date">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Forma de pagamento</span>
+
+                            <strong id="order-payment-method">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Situação do pagamento</span>
+
+                            <strong id="order-payment">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Transportadora</span>
+
+                            <strong id="order-carrier">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Código de rastreio</span>
+
+                            <strong id="order-tracking">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Previsão registrada</span>
+
+                            <strong id="order-estimated">—</strong>
+
+                        </div>
+
+                        <div class="order-field">
+
+                            <span>Data de entrega</span>
+
+                            <strong id="order-delivered">—</strong>
+
+                        </div>
+
+                        <div class="order-logistics">
+
+                            <span>Situação logística</span>
+
+                            <strong id="order-logistics-status">
+
+                                Aguardando dados
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <p id="order-sync-status"
+                       class="order-sync">
+
+                        Aguardando sincronização
+
+                    </p>
+
+                </section>
+
+                <!-- GESTÃO DE EVIDÊNCIAS -->
+
+                <section class="evidence-panel">
+
+                    <div class="evidence-header">
+
+                        <h2>Gestão de Evidências</h2>
+
+                        <p>Histórico de evidências do pedido</p>
+
+                    </div>
+
+                    <div class="evidence-counter">
+
+                        <span>Total de evidências</span>
+
+                        <h3 id="evidence-total">—</h3>
+
+                    </div>
+
+                    <div id="evidence-list"
+                         class="evidence-list">
+
+                        <p class="evidence-empty">
+
+                            Aguardando sincronização...
+
+                        </p>
+
+                    </div>
+
+                    <p id="evidence-sync-status"
+                       class="evidence-sync">
+
+                        Aguardando dados
+
+                    </p>
+
+                </section>
+
+                <!-- ATENDIMENTO HUMANO -->
+
+                <section class="handoff-panel">
+
+                    <div class="handoff-header">
+
+                        <h2>Atendimento Humano</h2>
+
+                        <p>Fila de atendimento ao cliente</p>
+
+                        <span class="handoff-demo">
+
+                            Fila demonstrativa
+
+                        </span>
+
+                    </div>
+
+                    <div class="handoff-grid">
+
+                        <div class="handoff-metric">
+
+                            <p>Aguardando</p>
+
+                            <h3 id="handoff-waiting">—</h3>
+
+                        </div>
+
+                        <div class="handoff-metric">
+
+                            <p>Em atendimento</p>
+
+                            <h3 id="handoff-active">—</h3>
+
+                        </div>
+
+                        <div class="handoff-metric">
+
+                            <p>Finalizados</p>
+
+                            <h3 id="handoff-completed">—</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="handoff-list"
+                         id="handoff-list">
+
+                        <p class="handoff-empty">
+
+                            Aguardando sincronização...
+
+                        </p>
+
+                    </div>
+
+                    <p class="handoff-sync"
+                       id="handoff-sync-status">
+
+                        Aguardando dados
+
+                    </p>
+
+                </section>
+
+                <!-- MONITORAMENTO TÉCNICO -->
+
+                <div class="log-card">
+
+                    <label>MOTOR DE PROCESSAMENTO</label>
+
+                    <p id="engine-value">
+
+                        Aguardando processamento
+
+                    </p>
+
+                    <small id="engine-description">
+
+                        Motor de classificação conversacional
+
+                    </small>
+
+                </div>
+
+                <div class="log-card">
+
+                    <label>SITUAÇÃO DO GEMINI</label>
+
+                    <p id="gemini-status">
+
+                        Aguardando conexão
+
+                    </p>
+
+                </div>
+
+                <div class="log-card">
+
+                    <label>CLASSIFICAÇÃO DE INTENÇÕES</label>
+
+                    <p id="intent-value">
+
+                        Aguardando mensagem
+
+                    </p>
+
+                </div>
+
+                <div class="log-card">
+
+                    <label>EXECUÇÃO DE FERRAMENTAS</label>
+
+                    <p id="tool-value">Nenhuma</p>
+
+                </div>
+
+                <div class="log-card">
+
+                    <label>SITUAÇÃO DA OPERAÇÃO</label>
+
+                    <p id="operation-value">
+
+                        Aguardando
+
+                    </p>
+
+                </div>
+
+                <div class="log-card">
+
+                    <label>ATENDIMENTO HUMANO</label>
+
+                    <p id="handoff-value">
+
+                        Não solicitado
+
+                    </p>
+
+                </div>
+
+                <div class="log-card">
+
+                    <label>RESPOSTA EM JSON</label>
+
+                    <pre id="json-output">{
+    "status": "aguardando"
+}</pre>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>Miluz — Plataforma de Inteligência Conversacional</p>
+
+        <p>Ambiente demonstrativo | Dados fictícios | 2026</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js?v=3"></script>
+    <script src="/session.js?v=1" defer></script>
+
+    </body>
+    </html>

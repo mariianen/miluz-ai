@@ -1,0 +1,198 @@
+/* ==========================================
+   MILUZ - IDENTIDADE VISUAL
+   ========================================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px 5%;
+    background: #FFFFFF;
+    border-bottom: 3px solid #0FFCBE;
+    box-shadow: 0 8px 25px rgba(16, 110, 190, 0.06);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand .logo,
+.brand .brand-logo {
+    display: block;
+    width: 58px;
+    height: 58px;
+    max-width: 58px;
+    object-fit: contain;
+    border-radius: 15px;
+    flex-shrink: 0;
+}
+
+.brand h1 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+    color: #106EBE;
+    margin: 0;
+}
+
+.brand h1 span {
+    color: #079C80;
+}
+
+.brand p {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748B;
+    margin: 5px 0 0;
+}
+
+/* NAVEGAÇÃO COMPARTILHADA */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 18px 5%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCE7F1;
+}
+
+.navigation a {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #64748B;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding-bottom: 6px;
+    border-bottom: 3px solid transparent;
+}
+
+.navigation a:hover {
+    color: #106EBE;
+}
+
+.navigation a.active {
+    color: #106EBE;
+    border-bottom-color: #0FFCBE;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 18px;
+    }
+
+    .brand .logo,
+    .brand .brand-logo {
+        width: 46px;
+        height: 46px;
+        max-width: 46px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .brand p {
+        font-size: 11px;
+    }
+
+    .navigation {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+}
+/* ==========================================
+   MILUZ - USUÁRIO AUTENTICADO
+   ========================================== */
+
+.miluz-session {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.session-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    background: #E8F2FA;
+    color: #106EBE;
+    border: 1px solid #D9E6F2;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.session-user {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.session-user strong {
+    color: #106EBE;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.session-user span {
+    color: #64748B;
+    font-size: 11px;
+}
+
+.session-logout {
+    background: #FFFFFF;
+    color: #106EBE;
+    border: 1px solid #D9E6F2;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.session-logout:hover {
+    background: #E8F2FA;
+}
+
+.session-logout:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.navigation a[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    .miluz-session {
+        width: 100%;
+        padding-top: 12px;
+        border-top: 1px solid #D9E6F2;
+    }
+
+    .session-logout {
+        margin-left: auto;
+    }
+
+}

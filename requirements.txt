@@ -1,0 +1,22 @@
+# Miluz - Plataforma de Inteligencia Conversacional
+# Versao: 1.6.0
+# Ambiente: Python 3.13
+
+# Backend e API REST
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+starlette==1.10.0
+
+# Inteligencia artificial generativa
+google-genai==3.6.1
+
+# Configuracao de variaveis de ambiente
+python-dotenv==1.2.4
+
+# Requisicoes HTTP e integracoes
+requests==2.34.2
+httpx==0.29.0
+
+# Upload de arquivos e evidencias
+python-multipart==0.0.34

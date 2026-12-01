@@ -1,0 +1,621 @@
+/* ==========================================
+   MILUZ - MONITORIA HUMANA
+   ========================================== */
+
+:root {
+    --human-blue: #106EBE;
+    --human-mint: #0FFCBE;
+    --human-green: #079C80;
+    --human-border: #D9E6F2;
+    --human-background: #F1F6FB;
+    --human-text: #1F2937;
+    --human-muted: #64748B;
+    --human-warning: #B45309;
+    --human-danger: #DC2626;
+}
+
+/* NAVEGAÇÃO DO MÓDULO */
+
+.monitoring-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.back-link {
+    color: var(--human-blue);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.environment-label {
+    padding: 8px 14px;
+    background: #E8F2FA;
+    border: 1px solid var(--human-border);
+    border-radius: 20px;
+    color: var(--human-blue);
+    font-size: 11px;
+}
+
+/* INDICADORES PRINCIPAIS */
+
+.human-metrics {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.human-metrics .metric-card {
+    min-width: 0;
+    border-top: 3px solid var(--human-blue);
+}
+
+.human-metrics .metric-card h2 {
+    font-size: 32px;
+}
+
+.human-metrics .metric-pending {
+    border-top-color: #F59E0B;
+}
+
+.human-metrics .metric-reviewed {
+    border-top-color: var(--human-mint);
+}
+
+.human-metrics .metric-critical {
+    border-top-color: var(--human-danger);
+}
+
+#pending-reviews {
+    color: var(--human-warning);
+}
+
+#reviewed-interactions {
+    color: var(--human-green);
+}
+
+#critical-failures,
+#critical-rate {
+    color: var(--human-danger);
+}
+
+.training-panel {
+    margin-bottom: 28px;
+}
+
+/* RESULTADOS DAS MONITORIAS */
+
+.monitoring-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.result-card {
+    background: var(--human-background);
+    border: 1px solid var(--human-border);
+    border-radius: 14px;
+    padding: 25px;
+    border-bottom: 4px solid var(--human-blue);
+}
+
+.result-card p {
+    color: var(--human-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.result-card h3 {
+    color: var(--human-blue);
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.result-card small {
+    color: var(--human-muted);
+    font-size: 12px;
+}
+
+.result-card.approved {
+    border-bottom-color: var(--human-green);
+}
+
+.result-card.approved h3 {
+    color: var(--human-green);
+}
+
+.result-card.rejected {
+    border-bottom-color: var(--human-danger);
+}
+
+.result-card.rejected h3 {
+    color: var(--human-danger);
+}
+
+/* FORMULÁRIO DE REGISTRO */
+
+#interaction-form[hidden] {
+    display: none !important;
+}
+
+#interaction-form {
+    margin-top: 25px;
+}
+
+.monitoring-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.monitoring-form-grid select,
+.monitoring-filters input,
+.monitoring-filters select {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px;
+    box-sizing: border-box;
+    background: var(--human-background);
+    color: var(--human-text);
+    border: 1px solid var(--human-border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.monitoring-form-grid select:focus,
+.monitoring-filters input:focus,
+.monitoring-filters select:focus {
+    border-color: var(--human-blue);
+    box-shadow: 0 0 0 3px rgba(16,110,190,0.10);
+}
+
+#interaction-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid var(--human-border);
+    border-radius: 10px;
+    background: var(--human-background);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+}
+
+#interaction-form textarea:focus {
+    border-color: var(--human-blue);
+}
+
+/* BOTÕES */
+
+#toggle-interaction-form,
+#refresh-button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    background: var(--human-blue);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#toggle-interaction-form:hover,
+#refresh-button:hover {
+    background: #095A9E;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--human-green);
+    outline-offset: 3px;
+}
+
+/* MENSAGENS DO SISTEMA */
+
+.form-message {
+    padding: 15px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-message[hidden] {
+    display: none !important;
+}
+
+.form-message.success {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #047857;
+}
+
+.form-message.error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+}
+
+.form-message.info {
+    background: #EAF4FC;
+    border: 1px solid var(--human-border);
+    color: var(--human-blue);
+}
+
+/* FILTROS DE ATENDIMENTO */
+
+.monitoring-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.monitoring-count {
+    font-size: 13px;
+    color: var(--human-muted);
+    margin-bottom: 20px;
+}
+
+/* CARTÕES DE ATENDIMENTO */
+
+.human-interaction-card {
+    padding: 25px;
+    background: var(--human-background);
+    border: 1px solid var(--human-border);
+    border-left: 4px solid var(--human-blue);
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
+
+.human-interaction-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.human-interaction-header h3 {
+    color: var(--human-blue);
+    font-size: 18px;
+}
+
+.human-interaction-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.human-meta-tag {
+    background: #E3EFFA;
+    color: var(--human-blue);
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 7px;
+}
+
+.human-status {
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.human-status.pendente {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.human-status.avaliada {
+    background: #D1FAE5;
+    color: #047857;
+}
+
+.human-message {
+    background: #FFFFFF;
+    border: 1px solid var(--human-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.human-message label {
+    display: block;
+    color: var(--human-muted);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.4px;
+    margin-bottom: 13px;
+}
+
+.human-message p {
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.human-response {
+    border-left: 3px solid var(--human-mint);
+}
+
+.human-interaction-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 18px 0;
+    color: var(--human-muted);
+    font-size: 12px;
+}
+
+/* FORMULÁRIO DE AVALIAÇÃO */
+
+.human-evaluation {
+    margin-top: 22px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--human-border);
+    border-radius: 12px;
+}
+
+.human-evaluation .quality-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.human-evaluation-title {
+    color: var(--human-blue);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.human-criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.human-evaluation select,
+.human-evaluation textarea {
+    width: 100%;
+    padding: 13px;
+    box-sizing: border-box;
+    border: 1px solid var(--human-border);
+    border-radius: 9px;
+    background: var(--human-background);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--human-text);
+}
+
+.human-evaluation textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.human-evaluation [hidden] {
+    display: none !important;
+}
+
+/* PONTUAÇÃO */
+
+.human-score {
+    background: linear-gradient(
+        110deg,
+        #E8F2FA,
+        #ECFDF8
+    );
+    border: 1px solid var(--human-border);
+    border-left: 4px solid var(--human-mint);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.human-score label {
+    color: var(--human-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.human-score h3 {
+    color: var(--human-blue);
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.human-score p {
+    color: var(--human-muted);
+    font-size: 13px;
+}
+
+.human-score.critical {
+    background: #FEF2F2;
+    border-left-color: var(--human-danger);
+}
+
+.human-score.critical h3,
+.human-score.critical p {
+    color: var(--human-danger);
+}
+
+/* DESEMPENHO POR CRITÉRIO */
+
+.criteria-performance {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.criterion-performance {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.criterion-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.criterion-heading strong {
+    color: var(--human-blue);
+    font-weight: 600;
+}
+
+.criterion-heading span {
+    color: var(--human-muted);
+}
+
+.criterion-track {
+    width: 100%;
+    height: 11px;
+    background: #E3EFFA;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.criterion-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        90deg,
+        #106EBE,
+        #0FFCBE
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* DESEMPENHO INDIVIDUAL */
+
+.monitoring-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--human-border);
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.monitoring-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.monitoring-table thead {
+    background: #E8F2FA;
+}
+
+.monitoring-table th {
+    padding: 18px 22px;
+    color: var(--human-blue);
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.monitoring-table td {
+    padding: 20px 22px;
+    color: var(--human-text);
+    border-bottom: 1px solid var(--human-border);
+    font-size: 14px;
+}
+
+.monitoring-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.monitoring-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.performance-score {
+    color: var(--human-blue);
+    font-weight: 700;
+}
+
+.performance-critical {
+    color: var(--human-danger);
+    font-weight: 600;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1350px) {
+
+    .human-metrics {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 950px) {
+
+    .monitoring-form-grid,
+    .human-criteria-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .monitoring-filters {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .human-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .monitoring-form-grid,
+    .monitoring-results,
+    .human-criteria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .human-interaction-card,
+    .human-evaluation {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .human-metrics {
+        grid-template-columns: 1fr;
+    }
+
+}

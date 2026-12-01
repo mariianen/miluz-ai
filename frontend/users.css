@@ -1,0 +1,456 @@
+/* ==========================================
+   MILUZ - GESTÃO DE USUÁRIOS
+   ========================================== */
+
+:root {
+    --users-blue: #106EBE;
+    --users-mint: #0FFCBE;
+    --users-green: #079C80;
+    --users-border: #D9E6F2;
+    --users-background: #F1F6FB;
+    --users-text: #1F2937;
+    --users-muted: #64748B;
+}
+
+/* INDICADORES */
+
+.users-metrics {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.users-metrics .metric-card {
+    min-width: 0;
+    border-top: 3px solid var(--users-blue);
+}
+
+.users-metrics .metric-card h2 {
+    font-size: 32px;
+}
+
+#active-users {
+    color: var(--users-green);
+}
+
+/* PAINÉIS */
+
+.training-panel {
+    margin-bottom: 28px;
+}
+
+/* PERFIS DE ACESSO */
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.role-card {
+    padding: 24px;
+    background: var(--users-background);
+    border: 1px solid var(--users-border);
+    border-radius: 14px;
+    border-bottom: 3px solid var(--users-blue);
+    transition: transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.role-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(16,110,190,0.08);
+}
+
+.role-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    background: #E3EFFA;
+    color: var(--users-blue);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.role-card h3 {
+    color: var(--users-blue);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.role-card p {
+    color: var(--users-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FORMULÁRIO DE CADASTRO */
+
+#user-form[hidden] {
+    display: none !important;
+}
+
+#user-form,
+#change-password-form {
+    margin-top: 24px;
+}
+
+.users-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.users-form-grid input,
+.users-form-grid select,
+.users-filters input,
+.users-filters select,
+#change-password-form input {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 14px;
+    background: var(--users-background);
+    border: 1px solid var(--users-border);
+    border-radius: 10px;
+    color: var(--users-text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.users-form-grid input:focus,
+.users-form-grid select:focus,
+.users-filters input:focus,
+.users-filters select:focus,
+#change-password-form input:focus {
+    border-color: var(--users-blue);
+    box-shadow: 0 0 0 3px rgba(16,110,190,0.10);
+}
+
+input::placeholder {
+    color: #94A3B8;
+}
+
+/* MOSTRAR E OCULTAR SENHA */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 90px !important;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: transparent;
+    color: var(--users-blue);
+    border: none;
+    padding: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #084A85;
+}
+
+/* BOTÕES */
+
+#toggle-user-form,
+#refresh-button {
+    background: var(--users-blue);
+    color: #FFFFFF;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#toggle-user-form:hover,
+#refresh-button:hover {
+    background: #095A9E;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--users-green);
+    outline-offset: 3px;
+}
+
+/* AVISOS DE SEGURANÇA */
+
+.security-notice {
+    background: #ECFDF8;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    border-left: 4px solid var(--users-mint);
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* MENSAGENS DOS FORMULÁRIOS */
+
+.form-message {
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-message[hidden] {
+    display: none !important;
+}
+
+.form-message.success {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #047857;
+}
+
+.form-message.error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+}
+
+.form-message.info {
+    background: #EAF4FC;
+    border: 1px solid var(--users-border);
+    color: var(--users-blue);
+}
+
+/* FILTROS */
+
+.users-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.users-results {
+    color: var(--users-muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* TABELA DE USUÁRIOS */
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--users-border);
+    border-radius: 12px;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table thead {
+    background: #EAF2FA;
+}
+
+.users-table th {
+    padding: 18px 20px;
+    color: var(--users-blue);
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.users-table td {
+    padding: 20px;
+    color: var(--users-text);
+    border-bottom: 1px solid var(--users-border);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.users-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+/* IDENTIFICAÇÃO DOS USUÁRIOS */
+
+.user-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: #E3EFFA;
+    color: var(--users-blue);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.user-name {
+    color: var(--users-text);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* IDENTIFICAÇÃO DOS PERFIS */
+
+.user-role {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #E3EFFA;
+    color: var(--users-blue);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.user-role.administrador {
+    background: #E3EFFA;
+    color: #084A85;
+}
+
+.user-role.supervisor {
+    background: #D1FAE5;
+    color: #047857;
+}
+
+.user-role.atendente {
+    background: #E0F2FE;
+    color: #0369A1;
+}
+
+.user-role.cliente {
+    background: #F1F5F9;
+    color: #475569;
+}
+
+/* SITUAÇÃO DO USUÁRIO */
+
+.user-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.user-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.user-status.ativo {
+    color: #047857;
+}
+
+.user-status.ativo::before {
+    background: var(--users-mint);
+}
+
+.user-status.inativo {
+    color: #B91C1C;
+}
+
+.user-status.inativo::before {
+    background: #DC2626;
+}
+
+/* SEGURANÇA DA CONTA */
+
+#change-password-form {
+    max-width: 700px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1350px) {
+
+    .users-metrics {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 950px) {
+
+    .roles-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .users-filters {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .users-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .users-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .users-metrics,
+    .roles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-card {
+        padding: 18px;
+    }
+
+}

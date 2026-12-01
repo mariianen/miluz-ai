@@ -1,0 +1,786 @@
+/* ==========================================
+   MILUZ - TRAINING & QUALITY CENTER
+   ========================================== */
+
+:root {
+    --primary: #106EBE;
+    --primary-dark: #085A9E;
+    --secondary: #0FFCBE;
+    --white: #FFFFFF;
+    --background: #F4F8FC;
+    --surface: #EAF4FB;
+    --border: #DCE7F1;
+    --text: #1E293B;
+    --muted: #64748B;
+    --success: #087F68;
+    --warning: #B45309;
+    --danger: #DC2626;
+    --shadow: 0 8px 25px rgba(16, 110, 190, 0.06);
+}
+
+/* CONFIGURACOES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+select,
+textarea,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* CABECALHO */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px 5%;
+    background: var(--white);
+    border-bottom: 3px solid var(--secondary);
+    box-shadow: var(--shadow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    border-radius: 15px;
+    flex-shrink: 0;
+}
+
+.brand h1 {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+.brand h1 span {
+    color: #079C80;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #94A3B8;
+    border-radius: 50%;
+}
+
+/* NAVEGACAO */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 18px 5%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding-bottom: 6px;
+    border-bottom: 3px solid transparent;
+}
+
+.navigation a:hover {
+    color: var(--primary);
+}
+
+.navigation a.active {
+    color: var(--primary);
+    border-bottom-color: var(--secondary);
+}
+
+/* CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1600px;
+    margin: 32px auto;
+}
+
+/* APRESENTACAO */
+
+.page-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--success);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 10px;
+}
+
+.page-intro h2 {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 9px;
+    letter-spacing: -0.7px;
+}
+
+.page-intro p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#refresh-button {
+    background: var(--primary);
+    color: var(--white);
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+#refresh-button:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+/* INDICADORES */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.metric-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+}
+
+.metric-card p {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.metric-card h2 {
+    color: var(--primary);
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 8px;
+}
+
+.metric-card small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+#pending-reviews {
+    color: var(--warning);
+}
+
+#reviewed-interactions {
+    color: var(--success);
+}
+
+/* MODULOS DE QUALIDADE */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.module-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: all 0.2s ease;
+}
+
+.module-card.active {
+    border-color: var(--primary);
+    border-bottom: 4px solid var(--secondary);
+    background: linear-gradient(
+        135deg,
+        #FFFFFF,
+        #F0F8FF
+    );
+}
+
+.module-card:not(:disabled):hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.module-card:disabled {
+    opacity: 0.65;
+}
+
+.module-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    background: var(--surface);
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.module-card h3 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.module-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.module-card small {
+    color: var(--success);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* CONTEXTO DO PEDIDO */
+
+.context-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+}
+
+.context-panel p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.context-panel h3 {
+    color: var(--primary);
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.scenario-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.scenario-selector label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+select {
+    padding: 12px 15px;
+    background: var(--background);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 12px;
+    max-width: 100%;
+    cursor: pointer;
+}
+
+/* PAINEL AI TRAINING */
+
+.training-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 26px;
+}
+
+.panel-header h2 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.interactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* CARDS DAS INTERACOES */
+
+.interaction-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.interaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.interaction-header h3 {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.interaction-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.meta-tag {
+    background: var(--surface);
+    color: var(--primary);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.interaction-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.interaction-status.pendente {
+    background: #FFF4DF;
+    color: var(--warning);
+}
+
+.interaction-status.avaliada {
+    background: #E4FFF6;
+    color: var(--success);
+}
+
+.message-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.message-block label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.message-block p {
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-response {
+    border-left: 3px solid var(--secondary);
+}
+
+.interaction-footer {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.last-update {
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* RODAPE */
+
+footer {
+    text-align: center;
+    padding: 26px 20px 35px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .metrics,
+    .module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .header {
+        padding: 18px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .navigation {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+
+    .metrics,
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-intro h2 {
+        font-size: 24px;
+    }
+
+    .training-panel,
+    .interaction-card {
+        padding: 16px;
+    }
+
+    .scenario-selector {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* ==========================================
+   AI RESPONSE EVALUATION - FORMULARIO
+   ========================================== */
+
+.quality-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 24px;
+    padding: 26px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.evaluation-title {
+    color: var(--primary);
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+/* CRITERIOS DE AVALIACAO */
+
+.criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.evaluation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.quality-form [hidden] {
+    display: none !important;
+}
+
+.quality-form label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.quality-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+    color: var(--primary);
+}
+
+/* QUALITY SCORE */
+
+.evaluation-score {
+    padding: 24px;
+    background: linear-gradient(
+        135deg,
+        #EAF4FB,
+        #F0FFFA
+    );
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+    border-radius: 12px;
+}
+
+.evaluation-score h2 {
+    color: var(--primary);
+    font-size: 36px;
+    font-weight: 750;
+    margin: 10px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.evaluation-score p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* CHECKBOXES */
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+    cursor: pointer;
+}
+
+.checkbox-field input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+.checkbox-field:has(input:disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* FEEDBACK E CORRECAO */
+
+.quality-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 110px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+    resize: vertical;
+}
+
+.quality-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 110, 190, 0.10);
+}
+
+.quality-form textarea::placeholder {
+    color: #94A3B8;
+}
+
+/* BOTAO DE REGISTRO */
+
+.evaluation-submit {
+    width: 100%;
+    padding: 15px 24px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.evaluation-submit:hover:not(:disabled) {
+    background: var(--primary-dark);
+    box-shadow: 0 5px 15px rgba(16, 110, 190, 0.15);
+}
+
+.evaluation-submit:disabled {
+    background: #CBD5E1;
+    color: #64748B;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVIDADE DO FORMULARIO */
+
+@media (max-width: 1000px) {
+
+    .criteria-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .criteria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quality-form {
+        padding: 16px;
+    }
+
+    .evaluation-score h2 {
+        font-size: 28px;
+    }
+}

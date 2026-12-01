@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Base de Conhecimento</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="logo.svg">
+
+    <link rel="stylesheet" href="quality.css?v=3">
+
+    <link rel="stylesheet" href="knowledge.css?v=1">
+
+    <link rel="stylesheet" href="/brand.css?v=1">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img class="logo"
+                 src="logo.svg"
+                 alt="Miluz">
+
+            <div>
+
+                <h1>Milu<span>z</span></h1>
+
+                <p>Plataforma de Inteligência Conversacional</p>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            <span id="connection-status">
+                Aguardando conexão
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navigation">
+
+        <a href="/">
+            Experiência do Cliente
+        </a>
+
+        <a href="/agent.html">
+            Assistência ao Atendente
+        </a>
+
+        <a href="/quality.html" class="active">
+            Treinamento e Qualidade
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="page-intro">
+
+            <div>
+
+                <span class="eyebrow">
+                    GESTÃO DO CONHECIMENTO
+                </span>
+
+                <h2>Base de Conhecimento Inteligente</h2>
+
+                <p>
+                    Gerenciamento, validação e reutilização
+                    segura de conhecimentos conversacionais.
+                </p>
+
+            </div>
+
+            <button id="refresh-button" type="button">
+                Atualizar dados
+            </button>
+
+        </section>
+
+        <!-- NAVEGAÇÃO DO MÓDULO -->
+
+        <div class="knowledge-navigation">
+
+            <a href="/quality.html"
+               class="back-link">
+
+                ← Voltar para Treinamento e Qualidade
+
+            </a>
+
+            <span class="environment-label">
+                Ambiente demonstrativo
+            </span>
+
+        </div>
+
+        <!-- INDICADORES -->
+
+        <section class="knowledge-metrics">
+
+            <article class="metric-card">
+
+                <p>Total de Conhecimentos</p>
+
+                <h2 id="total-knowledge">—</h2>
+
+                <small>Conhecimentos cadastrados</small>
+
+            </article>
+
+            <article class="metric-card metric-pending">
+
+                <p>Pendentes</p>
+
+                <h2 id="pending-knowledge">—</h2>
+
+                <small>Aguardando validação</small>
+
+            </article>
+
+            <article class="metric-card metric-validated">
+
+                <p>Validados</p>
+
+                <h2 id="validated-knowledge">—</h2>
+
+                <small>Autorizados para consulta</small>
+
+            </article>
+
+            <article class="metric-card metric-rejected">
+
+                <p>Rejeitados</p>
+
+                <h2 id="rejected-knowledge">—</h2>
+
+                <small>Não autorizados</small>
+
+            </article>
+
+            <article class="metric-card metric-archived">
+
+                <p>Arquivados</p>
+
+                <h2 id="archived-knowledge">—</h2>
+
+                <small>Conteúdos descontinuados</small>
+
+            </article>
+
+            <article class="metric-card">
+
+                <p>Total de Utilizações</p>
+
+                <h2 id="total-usage">—</h2>
+
+                <small>Reutilizações registradas</small>
+
+            </article>
+
+        </section>
+
+        <!-- GOVERNANÇA -->
+
+        <section class="governance-panel">
+
+            <div class="governance-icon">
+                ✓
+            </div>
+
+            <div>
+
+                <h3>Governança do Conhecimento</h3>
+
+                <p>
+                    Somente conhecimentos revisados e validados
+                    podem ser considerados para reutilização.
+                    Informações pessoais e dados específicos
+                    de pedidos não devem ser incorporados.
+                </p>
+
+                <small>
+                    A gestão da base de conhecimento não realiza
+                    treinamento do modelo de inteligência artificial.
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- CADASTRO DE CONHECIMENTO -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Importar Conhecimento</h2>
+
+                    <p>
+                        Cadastre conteúdos provenientes
+                        de avaliações elegíveis.
+                    </p>
+
+                </div>
+
+                <button id="toggle-import-button"
+                        type="button"
+                        aria-expanded="false">
+
+                    Novo conhecimento
+
+                </button>
+
+            </div>
+
+            <form id="knowledge-import-form"
+                  class="quality-form"
+                  hidden>
+
+                <div class="evaluation-field">
+
+                    <label for="evaluation-id">
+                        Identificador da avaliação
+                    </label>
+
+                    <input id="evaluation-id"
+                           type="number"
+                           min="1"
+                           step="1"
+                           placeholder="Exemplo: 3"
+                           required>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="reference-question">
+                        Pergunta de referência
+                    </label>
+
+                    <textarea id="reference-question"
+                              rows="3"
+                              maxlength="2000"
+                              placeholder="Insira uma pergunta genérica."
+                              required></textarea>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="reviewed-answer">
+                        Resposta revisada
+                    </label>
+
+                    <textarea id="reviewed-answer"
+                              rows="6"
+                              maxlength="5000"
+                              placeholder="Insira uma resposta revisada, sem dados pessoais."
+                              required></textarea>
+
+                </div>
+
+                <label class="checkbox-field">
+
+                    <input id="privacy-confirmation"
+                           type="checkbox"
+                           required>
+
+                    Confirmo que revisei o conteúdo
+                    e removi informações pessoais
+                    e dados específicos de pedidos.
+
+                </label>
+
+                <button id="import-submit-button"
+                        class="evaluation-submit"
+                        type="submit">
+
+                    Importar conhecimento
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- BIBLIOTECA DE CONHECIMENTOS -->
+
+        <section class="training-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Biblioteca de Conhecimentos</h2>
+
+                    <p>
+                        Consulte os conteúdos registrados
+                        e acompanhe suas validações.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FILTROS -->
+
+            <div class="knowledge-filters">
+
+                <div class="evaluation-field">
+
+                    <label for="knowledge-search">
+                        Pesquisar conhecimento
+                    </label>
+
+                    <input id="knowledge-search"
+                           type="search"
+                           placeholder="Pesquisar pergunta, resposta ou intenção...">
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="knowledge-status-filter">
+                        Situação
+                    </label>
+
+                    <select id="knowledge-status-filter">
+
+                        <option value="TODOS">
+                            Todos os conhecimentos
+                        </option>
+
+                        <option value="PENDENTE">
+                            Pendentes
+                        </option>
+
+                        <option value="VALIDADO">
+                            Validados
+                        </option>
+
+                        <option value="REJEITADO">
+                            Rejeitados
+                        </option>
+
+                        <option value="ARQUIVADO">
+                            Arquivados
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="evaluation-field">
+
+                    <label for="knowledge-intent-filter">
+                        Categoria
+                    </label>
+
+                    <select id="knowledge-intent-filter">
+
+                        <option value="TODAS">
+                            Todas as categorias
+                        </option>
+
+                        <option value="RASTREIO_ENTREGA">
+                            Rastreamento e entrega
+                        </option>
+
+                        <option value="PAGAMENTO_REEMBOLSO">
+                            Pagamento e reembolso
+                        </option>
+
+                        <option value="TROCA_DEVOLUCAO">
+                            Troca e devolução
+                        </option>
+
+                        <option value="CONSULTA_BRINQUEDO_PRESENTE">
+                            Consulta de produtos
+                        </option>
+
+                        <option value="DUVIDA_POLITICA">
+                            Políticas de atendimento
+                        </option>
+
+                        <option value="TRANSBORDO_HUMANO">
+                            Encaminhamento humano
+                        </option>
+
+                        <option value="INTENCAO_INDEFINIDA">
+                            Intenção não identificada
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- RESULTADOS -->
+
+            <p id="knowledge-results"
+               class="knowledge-results">
+
+                Aguardando consulta...
+
+            </p>
+
+            <div id="knowledge-list"
+                 class="knowledge-list"
+                 aria-live="polite">
+
+                <p class="empty-state">
+
+                    Aguardando sincronização
+                    da base de conhecimento...
+
+                </p>
+
+            </div>
+
+            <p id="last-update"
+               class="last-update">
+
+                Aguardando atualização
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>
+            Miluz — Plataforma de Inteligência Conversacional
+        </p>
+
+        <p>
+            Ambiente demonstrativo | Dados fictícios | 2026
+        </p>
+
+    </footer>
+
+    <script src="knowledge.js?v=1"></script>
+    <script src="/session.js?v=1" defer></script>
+
+</body>
+</html>
