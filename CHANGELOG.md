@@ -35,7 +35,7 @@ Miluz — Plataforma de Inteligência Conversacional.
 ### Pendente
 
 - Geracao real com os prompts separados no Gemini.
-- Revisao do pacote final e autorizacao para publicacao.
+- Conferencia final do repositorio antes da publicacao aberta.
 
 ## [1.6.0] — Consolidação da versão demonstrativa
 

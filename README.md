@@ -488,5 +488,4 @@ O Health Check nao realiza chamadas externas.
 O estado CONFIGURADO_NAO_VERIFICADO nao garante
 a disponibilidade do Gemini.
 
-Projeto demonstrativo, sem dados reais de consumidores.
-A publicacao externa depende de autorizacao.
+Projeto autoral e demonstrativo, desenvolvido para fins educacionais, inovação tecnológica e portfólio profissional, utilizando exclusivamente dados fictícios. Não destinado à operação em produção.
