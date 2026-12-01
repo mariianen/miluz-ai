@@ -1,5 +1,17 @@
 # Miluz — Plataforma de Inteligência Conversacional
 
+## Explore a Miluz
+
+[![Website](https://img.shields.io/badge/Website-Miluz-106EBE)](https://mariianen.github.io/miluz-website/)
+[![Interactive Demo](https://img.shields.io/badge/Interactive-Demo-0FFCBE)](https://mariianen.github.io/miluz-website/demo.html)
+
+- [Site oficial da Miluz](https://mariianen.github.io/miluz-website/)
+- [Experimente a demonstracao interativa](https://mariianen.github.io/miluz-website/demo.html)
+
+A demonstracao utiliza cenarios ficticios e simulacao local em JavaScript, sem conexao com o backend ou a API do Gemini.
+
+
+
 ![Version](https://img.shields.io/badge/Version-1.6.0-106EBE)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
